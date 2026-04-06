@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Productivity</title>
+
+    <!-- style -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+    <div class="title">
+        <h1>
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            Student Productivity
+        </h1>
+
+        <div class="date">
+            <i class="fa-solid fa-calendar-days"></i>
+            <p id="date"></p>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- Progress -->
+    <div class="progress">
+        <div class="daily-tasks">
+            <div>
+                <i class="fa-solid fa-list-check"></i>
+                <span>Daily Task Limit</span>
+            </div>
+            <p><span id="numTasks"></span> / 10</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- Add Task Button -->
+    <button id="addTask" type="button">+ Add Task</button>
+
+    <!-- Tasks -->
+    <div class="today-tasks">
+        <h2>
+            <i class="fa-solid fa-list-check"></i>
+            Today's Tasks
+        </h2>
+
+        <div class="col"></div>
+<div class="numOfcompletedTasks"></div>
+       
+
+        <div class="completed-tasks"></div>
+    </div>
+
+   
+
+</div>
+
+<!-- Overlay -->
+<div class="overlay" role="dialog">
+    <div class="add-newtask">
+
+        <div class="title">
+            <h3>Add New Task</h3>
+            <button id="btn-close" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <p>
+            Create a new task for today.
+            You have <span>10</span> task slots remaining.
+        </p>
+
+        <label for="name">Task Title</label>
+        <input
+            type="text"
+            id="name"
+            name="taskName"
+            placeholder="Enter Task Title..."
+            autofocus
+            autocomplete="off"
+        >
+
+        <h5>Priority Level</h5>
+
+        <div class="priority-list">
+            <div data-id="high" class="high priority">
+                <i class="fa-solid fa-flag"></i>
+                <p>High</p>
+            </div>
+
+            <div data-id="medium" class="medium priority active">
+                <i class="fa-solid fa-flag"></i>
+                <p>Medium</p>
+            </div>
+
+            <div data-id="low" class="low priority">
+                <i class="fa-solid fa-flag"></i>
+                <p>Low</p>
+            </div>
+        </div>
+
+        <button id="btn" type="button">Add Task</button>
+
+    </div>
+</div>
+<div class="focus-status">
+   
+</div>
+<!-- JS -->
+<script src="main.js"></script>
+
+
+</body>
+</html>

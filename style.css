@@ -1,0 +1,489 @@
+/* ---- Google Fonts ---- */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap');
+
+
+:root {
+  /* --- Brand Colors --- */
+  --primary:        #5285f3;
+  --primary-hover:  #1D4ED8;
+  --primary-light:  #EFF6FF;
+  --primary-soft:   #c7dbf5;
+
+  /* --- Priority Colors --- */
+  --high:           #EF4444;
+  --high-bg:        #FEF2F2;
+  --high-border:    #FECACA;
+
+  --medium-border:#f5a30b;
+  --medium-bg: #f8ecbd;
+  --medium:  #c96508;
+
+  --low:            #10B981;
+  --low-bg:         #F0FDF4;
+  --low-border:     #A7F3D0;
+
+  /* --- Background Layers --- */
+  --bg-page:        #F0F4FF;
+  --bg-card:        #FFFFFF;
+  --bg-input:       #F8FAFC;
+  --bg-overlay:     rgba(0, 0, 0, 0.6);
+
+  /* --- Text --- */
+  --text-primary:   #0F172A;
+  --text-secondary: #475569;
+  --text-muted:     #6b6b6d;
+  --text-inverse:   #FFFFFF;
+
+  /* --- Borders --- */
+  --border:         #c4c5c7;
+  --border-focus:   #2563EB;
+
+  /* --- Progress Bar --- */
+  --progress-bg:    #E2E8F0;
+  --progress-fill:  #2563EB;
+
+  /* --- Stats Cards --- */
+  --stat-green-bg:  #F0FDF4;
+  --stat-green-border: #BBF7D0;
+  --stat-purple-bg: #FAF5FF;
+  --stat-purple-border: #E9D5FF;
+  --stat-orange-bg: #FFF7ED;
+  --stat-orange-border: #FED7AA;
+  --stat-yellow-bg: #FEFCE8;
+  --stat-yellow-border: #FEF08A;
+
+  /* --- Shadows --- */
+
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.08);
+  --shadow-card: 0 2px 8px rgba(37,99,235,0.06);
+
+  /* --- Gradient (Daily Wins button) --- */
+  --gradient-wins: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+
+  /* --- Typography --- */
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  /* --- Transition --- */
+  --transition: all 0.2s ease;
+}
+*{
+    padding:0;
+    margin:0;
+    box-sizing: border-box;
+}
+body{
+    font-family: var(--font-body);
+    background-color: var(--bg-page);
+}
+
+.container{
+    width: 600px;
+    height:100vh;
+    margin:20px auto;
+}
+.container i{
+   color:var(--primary); 
+}
+header{
+padding:25px;
+background-color: white;
+box-shadow: var(--shadow-md);
+display: flex;
+justify-content: center;
+}
+
+header .title{
+width: 600px;
+text-align: left;
+
+}
+header h1{
+   font-size: 25px; 
+   font-family: var(--font-body);
+   font-weight: 500;
+   margin-bottom:5px;
+}
+header h1 i{
+   color:var(--primary);  
+}
+header .date{
+    display:flex;
+    gap:8px;
+    color:var(--text-muted);
+   
+}
+.progress{
+border:2px solid var(--primary-soft);
+background-color:white;
+padding:15px;
+border-radius: 10px;
+}
+.progress .daily-tasks{
+display:flex;
+justify-content: space-between;
+margin-bottom:10px;
+
+}
+#numTasks{
+    color:var(--primary);
+    
+}
+.progress-bar{
+    background-color: var(--progress-bg);
+    width:100%;
+    height:10px;
+    border-radius: 5px;
+}
+.progress-fill{
+    background-color: var(--progress-fill);
+      border-radius: 5px;
+      transition:all 0.3s ease;
+      height:100%;
+      width:0;
+}
+#addTask{
+    width:100%;
+    border:none;
+    outline:none;
+    background-color: var(--primary);
+    color:white;
+    padding:10px;
+    margin:20px 0px ;
+    border-radius: 5px;
+}
+.today-tasks{
+    border: 2px solid var(--border);
+    background-color: var(--bg-card);
+    border-radius: 10px;
+    padding:20px;
+}
+.today-tasks .task{
+display:flex;
+justify-content: space-between;
+align-items: center;
+width:100%;
+padding:15px;
+border:2px solid var(--border);
+border-radius: 10px;
+margin:20px 0px;
+transition: var(--transition);
+}
+.today-tasks .completed{
+    color:var(--text-muted);
+    font-size:14px;
+}
+.today-tasks .task-completed{
+display:flex;
+justify-content: space-between;
+align-items: center;
+width:100%;
+padding:15px;
+border:2px solid var(--border);
+border-radius: 10px;
+margin:20px 0px;
+opacity: 0.5;
+}
+
+
+.today-tasks .task-completed .task-name{
+       display: flex;
+           gap:10px;
+}
+.today-tasks .task-completed .priority{
+ display: flex;
+gap:5px;
+align-items: center;
+border-radius: 10px;
+padding:0px 4px;
+font-size:12px;
+font-weight:200;
+text-align: center;
+}
+.today-tasks .task-completed .task-name p{
+text-decoration: line-through;
+}
+
+.today-tasks .task:hover{
+  border:2px solid var(--border-focus);  
+}
+.today-tasks .task .task-name{
+       display: flex;
+           gap:10px;
+}
+.today-tasks .task .task-info{
+      display: flex;
+       gap:15px;
+}
+.today-tasks .task .focus{
+    display: flex;
+    gap:12px;
+    align-items: center;
+    color:white;
+    font-size:14px;
+    background-color: var(--primary);
+    padding:6px;
+    border-radius: 5px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+.today-tasks .task .focus:hover{
+  background-color: var(--border-focus);  
+}
+.today-tasks .task .focus i{
+    color:white;
+}
+
+.today-tasks .task .priority{
+display: flex;
+gap:5px;
+align-items: center;
+border-radius: 10px;
+padding:0px 4px;
+font-size:14px;
+font-weight:200;
+text-align: center;
+}
+.today-tasks .task .priority.high,
+.today-tasks .task-completed .priority.high{
+  border:2px solid var(--high-border);
+ background-color:var(--high-bg);
+ color:var(--high);
+}
+.today-tasks .task .priority.high i,
+.today-tasks .task-completed .priority.high i{
+   color: var(--high);
+}
+.today-tasks .task .priority.low i,
+.today-tasks .task-completed .priority.low i{
+       color: var(--low);
+}
+.today-tasks .task .priority.medium i,
+.today-tasks .task-completed .priority.medium i{
+       color: var(--medium);
+}
+.today-tasks .task .priority.low,
+.today-tasks .task-completed .priority.low{
+ border:2px solid var(--low-border);
+    background-color:var(--low-bg);
+    color:var(--low);
+}
+.today-tasks .task .priority.medium,
+.today-tasks .task-completed .priority.medium{
+  border:2px solid var(--medium-border);
+    background-color:var(--medium-bg);
+    color:var(--medium)
+}
+
+.overlay{
+    background-color: var(--bg-overlay);
+    position:absolute;
+    top:0;
+    left:0;
+    z-index: 999;
+    width:100%;
+    height:0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    overflow: hidden;
+    
+}
+.show{
+    opacity: 1;
+    height:100%;
+}
+.add-newtask{
+    background-color: white;
+    width:500px;
+    padding:20px;
+    border-radius: 15px;
+    border:2px solid var(--border) ;
+}
+.add-newtask .title{
+    display:flex;
+    justify-content: space-between;
+}
+.add-newtask #btn-close{
+    border:none;
+    outline:none;
+    background-color: transparent;
+    color:#868686;
+  font-size:16px;
+  transition: var(--transition);
+}
+.add-newtask #btn-close:hover{
+    color:#444343;
+ transform: scale(1.1);
+}
+
+.add-newtask p{
+    color:#8a8686;
+    font-size:14px;
+    font-weight:400;
+    margin:10px 0;
+}
+.add-newtask input{
+    border:none;
+    outline:none;
+    display: block;
+    width:100%;
+    background-color: var(--bg-input);
+    padding:5px;
+    border-radius: 4px;
+    margin:10px 0;
+}
+.add-newtask .priority-list{
+    display:flex;
+    justify-content: space-around;
+    margin-top:20px;
+}
+.add-newtask .priority-list .priority{
+border-radius: 4px;
+padding:8px 45px;
+text-align: center;
+line-height: 1.6;
+font-size:15px;
+border:2px solid var(--border);
+color:#525151;
+transition: all 0.3s ease;
+}
+.add-newtask .priority-list .low.active{
+  border:2px solid var(--low-border);
+    background-color:var(--low-bg);
+    color:var(--low);
+} 
+.add-newtask .priority-list .low.active p{
+   color:var(--low); 
+}
+.add-newtask .priority-list .medium.active{
+    border:2px solid var(--medium-border);
+    background-color:var(--medium-bg);
+    color:var(--medium)
+}
+.add-newtask .priority-list .medium.active p{
+     color:var(--medium);
+}
+.add-newtask .priority-list .high.active{
+  border:2px solid var(--high-border);
+    background-color:var(--high-bg);
+    color:var(--high);
+}
+.add-newtask .priority-list .high.active p{
+  color:var(--high);
+}
+.add-newtask .priority-list .low:hover{
+    border:2px solid var(--low);
+}
+.add-newtask .priority-list .high:hover{
+    border:2px solid var(--high);
+}
+.add-newtask .priority-list .medium:hover{
+    border:2px solid var(--medium);
+}
+
+.add-newtask #btn{
+  width:100%;
+    border:none;
+    outline:none;
+    background-color: var(--primary);
+    color:white;
+    padding:10px;
+    margin:20px 0px ;
+    border-radius: 5px;   
+}
+.focus-status{
+    width:100%;
+    height:0;
+    background-color: var(--bg-overlay);
+     backdrop-filter: blur(5px); 
+    -webkit-backdrop-filter: blur(5px); 
+    display: flex;
+    justify-content: center;
+    position:absolute;
+    z-index: 999;
+    top:0;
+    left:0;
+    align-items: center;
+    opacity: 0;
+    overflow: hidden;
+}
+.focus-status.show{
+   opacity: 1;
+    height:100%; 
+}
+.focus-status .col{
+    background-color:white ;
+    padding:25px;
+    border-radius: 10px;
+    width:400px;
+    height:400px;
+}
+.focus-status .col .closefocuse{
+    display:flex;
+    justify-content: space-between;
+    color:var(--text-muted);
+    font-size:20px;
+}
+.focus-status .col .closefocuse button{
+    border:none;
+    background-color: transparent;
+    font-size:20px;
+    color:var(--text-muted);
+    transition: var(--transition);
+}
+.focus-status .col .closefocuse button:hover{
+    color:black;
+}
+.focus-status .col #task-name{
+    font-size:20px;
+    margin:10px 0;
+}
+.focus-status .col .timer{
+    background-color: var(--primary-light);
+    text-align: center;
+    color:var(--primary);
+    border-radius: 10px;
+    font-size: 16px;
+    margin:20px 0;
+    padding:20px;
+}
+.focus-status .col .timer h4{
+    font-size:60px;
+    margin:20px 0;
+    font-weight:500;
+}
+.focus-status .col .btns{
+    width:100%;
+    display: flex;
+    justify-content: center;
+    gap:10px;
+    margin:15px 0;
+}
+.focus-status .col .btns button{
+    padding:10px 50px;
+    border-radius: 6px;
+    font-size:14px;
+    font-weight:500;
+    display: flex;
+    gap:5px;
+    border:none;
+    outline:none;
+    background-color: transparent;
+}
+.focus-status .col .btns button#pause-resume{
+border:1px solid #c5c0c0;
+transition: var(--transition);
+
+}
+.focus-status .col .btns button#pause-resume:hover{
+     background-color: var(--border); 
+}
+.focus-status .col .btns button.complete{
+color:white;
+background-color: rgb(9, 177, 9);
+transition: var(--transition);
+}
+.focus-status .col .btns button.complete:hover{
+     background-color: green; 
+}
